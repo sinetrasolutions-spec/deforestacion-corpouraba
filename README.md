@@ -170,7 +170,7 @@ Más detalles en [docs/despliegue.md](docs/despliegue.md).
 
 - **Datos**: procesados a partir del monitoreo de bosque de **CORPOURABA**
   (Corporación para el Desarrollo Sostenible del Urabá), 2000–2024.
-- **Mapa base**: teselas de CARTO — atribución obligatoria
-  `© OpenStreetMap · © CARTO`.
+- **Mapa base**: teselas Esri World Gray Canvas (sin API key) — atribución obligatoria
+  `Mapa base © Esri, HERE, Garmin, © OpenStreetMap`. (Antes CARTO, que desde 2026 exige API key.)
 - Los periodos estimados no constituyen cifra oficial; úsense solo como
   referencia (ver notas metodológicas en `data/processed/metadata.json`).

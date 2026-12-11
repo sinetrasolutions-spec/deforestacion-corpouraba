@@ -32,9 +32,11 @@ import type { Periodo } from '@/lib/types';
 import { fmtHa, fmtNum } from '@/lib/format';
 import Loader from '@/components/ui/Loader';
 
-const TESELA_CLARO = 'https://{s}.basemaps.cartocdn.com/light_all/{z}/{x}/{y}{r}.png';
-const TESELA_OSCURO = 'https://{s}.basemaps.cartocdn.com/dark_all/{z}/{x}/{y}{r}.png';
-const ATRIBUCION = '© OpenStreetMap · © CARTO';
+const TESELA_CLARO =
+  'https://server.arcgisonline.com/ArcGIS/rest/services/Canvas/World_Light_Gray_Base/MapServer/tile/{z}/{y}/{x}';
+const TESELA_OSCURO =
+  'https://server.arcgisonline.com/ArcGIS/rest/services/Canvas/World_Dark_Gray_Base/MapServer/tile/{z}/{y}/{x}';
+const ATRIBUCION = 'Mapa base © Esri, HERE, Garmin, © OpenStreetMap';
 const CENTRO: [number, number] = [7.5, -76.4];
 
 // Estilos por capa de contexto de la cartografía oficial (colores distinguibles).
@@ -271,7 +273,7 @@ export default function LienzoParches() {
           if (m) mapaRef.current = m;
         }}
       >
-        <TileLayer url={oscuro ? TESELA_OSCURO : TESELA_CLARO} attribution={ATRIBUCION} subdomains="abcd" />
+        <TileLayer url={oscuro ? TESELA_OSCURO : TESELA_CLARO} attribution={ATRIBUCION} maxNativeZoom={16} />
         <ControlAjuste bounds={boundsMunicipios} senal={ajusteSenal} />
 
         {/* Contorno de la jurisdicción (referencia) */}

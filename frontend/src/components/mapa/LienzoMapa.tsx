@@ -46,10 +46,12 @@ import useAppStore from '@/store/useAppStore';
 import Badge from '@/components/ui/Badge';
 import Loader from '@/components/ui/Loader';
 
-// Teselas CARTO (sin API key) — claro/oscuro según el tema activo.
-const TESELA_CLARO = 'https://{s}.basemaps.cartocdn.com/light_all/{z}/{x}/{y}{r}.png';
-const TESELA_OSCURO = 'https://{s}.basemaps.cartocdn.com/dark_all/{z}/{x}/{y}{r}.png';
-const ATRIBUCION = '© OpenStreetMap · © CARTO';
+// Teselas Esri World Gray Canvas (sin API key; CARTO exige API key desde 2026) — claro/oscuro según el tema.
+const TESELA_CLARO =
+  'https://server.arcgisonline.com/ArcGIS/rest/services/Canvas/World_Light_Gray_Base/MapServer/tile/{z}/{y}/{x}';
+const TESELA_OSCURO =
+  'https://server.arcgisonline.com/ArcGIS/rest/services/Canvas/World_Dark_Gray_Base/MapServer/tile/{z}/{y}/{x}';
+const ATRIBUCION = 'Mapa base © Esri, HERE, Garmin, © OpenStreetMap';
 const CENTRO_URABA: [number, number] = [7.5, -76.4];
 
 // Estilos por capa de contexto (colores distinguibles y tenues).
@@ -320,7 +322,7 @@ export default function LienzoMapa() {
         <TileLayer
           url={oscuro ? TESELA_OSCURO : TESELA_CLARO}
           attribution={ATRIBUCION}
-          subdomains="abcd"
+          maxNativeZoom={16}
         />
 
         <ControlAjuste bounds={boundsMunicipios} senal={ajusteSenal} />
