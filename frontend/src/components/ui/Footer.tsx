@@ -3,7 +3,7 @@
  */
 import Image from 'next/image';
 import Link from 'next/link';
-import { ANO_PUBLICACION, AUTORES, BASE_DE_DATOS, VERSION } from '@/lib/creditos';
+import { ANO_PUBLICACION, AUTORES, BASE_DE_DATOS, ENTIDAD, VERSION } from '@/lib/creditos';
 
 const MODULOS = [
   { href: '/dashboard', etiqueta: 'Dashboard analítico' },
@@ -85,7 +85,8 @@ export default function Footer() {
             de gestión ambiental y educación.
           </p>
           <p className="mt-2 text-[11px] text-bosque-300/70">
-            Base de datos: {BASE_DE_DATOS}. Procesamiento y desarrollo: {AUTORES.join(' y ')}. Versión {VERSION}.
+            Base de datos: {BASE_DE_DATOS}. Procesamiento y desarrollo: {AUTORES.join(' y ')} ({ENTIDAD}).
+            Versión {VERSION}.
           </p>
         </div>
       </div>

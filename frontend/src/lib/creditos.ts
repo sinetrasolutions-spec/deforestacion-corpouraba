@@ -3,7 +3,8 @@
  * el pie de página y el centro de datos: si cambia un nombre o la versión,
  * se edita solo aquí.
  */
-export const BASE_DE_DATOS = 'IDEAM';
+export const BASE_DE_DATOS =
+  'Instituto de Hidrología, Meteorología y Estudios Ambientales (IDEAM)';
 
 export const AUTORES = ['Alberto Vivas Narváez', 'Carlos Daniel Gómez Zuluaga'] as const;
 
@@ -11,6 +12,9 @@ export const VERSION = 'Preliminar (Beta) V.1';
 
 /** Año de publicación: fijo a propósito, la cita no debe cambiar con el calendario. */
 export const ANO_PUBLICACION = 2026;
+
+/** Entidad y año que acompañan a los autores en los créditos. */
+export const ENTIDAD = `CORPOURABA ${ANO_PUBLICACION}`;
 
 export const CITA =
   `CORPOURABA (${ANO_PUBLICACION}). Observatorio de Deforestación de Urabá, 2000–2024. ` +

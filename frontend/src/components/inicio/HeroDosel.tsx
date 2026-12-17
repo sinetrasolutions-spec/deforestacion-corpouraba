@@ -11,7 +11,7 @@ import { Fragment, useEffect, useRef, useState } from 'react';
 import dynamic from 'next/dynamic';
 import Link from 'next/link';
 import { CalendarRange, MapPin, TreePine } from 'lucide-react';
-import { AUTORES, BASE_DE_DATOS, NOTA_ESTIMADOS, VERSION } from '@/lib/creditos';
+import { AUTORES, BASE_DE_DATOS, ENTIDAD, NOTA_ESTIMADOS, VERSION } from '@/lib/creditos';
 
 const EscenaDosel = dynamic(() => import('./EscenaDosel'), { ssr: false });
 
@@ -271,7 +271,8 @@ export default function HeroDosel() {
                     {i > 0 && ' y '}
                     <span className="whitespace-nowrap">{autor}</span>
                   </Fragment>
-                ))}
+                ))}{' '}
+                <span className="whitespace-nowrap">({ENTIDAD})</span>
               </dd>
             </div>
             <div>
