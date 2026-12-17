@@ -5,7 +5,7 @@
  */
 export const BASE_DE_DATOS = 'IDEAM';
 
-export const AUTORES = ['Alberto Vivas Narvaes', 'Carlos Daniel Gómez Zuluaga'] as const;
+export const AUTORES = ['Alberto Vivas Narváez', 'Carlos Daniel Gómez Zuluaga'] as const;
 
 export const VERSION = 'Preliminar (Beta) V.1';
 

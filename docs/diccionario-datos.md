@@ -106,5 +106,5 @@ ETL. Servido íntegro en `/api/v1/metadata`.
 > CORPOURABA (2026). Observatorio de Deforestación de Urabá, 2000–2024. Versión
 > Preliminar (Beta) V.1. Base de datos: IDEAM.
 >
-> Procesamiento y desarrollo: Alberto Vivas Narvaes y Carlos Daniel Gómez Zuluaga.
+> Procesamiento y desarrollo: Alberto Vivas Narváez y Carlos Daniel Gómez Zuluaga.
 
