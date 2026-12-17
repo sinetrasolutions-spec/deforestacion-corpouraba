@@ -10,7 +10,7 @@ from fastapi.responses import RedirectResponse
 from . import config, schemas
 from .config import crear_repositorio, obtener_repositorio
 from .repository import RepositorioBase
-from .routers import analisis, analitica, descargas, geo, series
+from .routers import analisis, analitica, geo, series
 
 PREFIJO = "/api/v1"
 
@@ -67,4 +67,3 @@ app.include_router(geo.router, prefix=PREFIJO)
 app.include_router(series.router, prefix=PREFIJO)
 app.include_router(analitica.router, prefix=PREFIJO)
 app.include_router(analisis.router, prefix=PREFIJO)
-app.include_router(descargas.router, prefix=PREFIJO)

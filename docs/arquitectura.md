@@ -35,8 +35,7 @@ flowchart LR
         REPO["repository.py<br/>(archivos EN MEMORIA — default)"]
         REPG["repository_postgis.py<br/>(misma interfaz, opcional)"]
         ANA["analytics.py<br/>KPIs · breaks · ranking · predicción"]
-        DWN["downloads.py<br/>CSV/XLSX/GeoJSON/ZIP dinámicos"]
-        RUT["routers: geo · series<br/>analitica · descargas (/api/v1)"]
+        RUT["routers: geo · series<br/>analitica · analisis (/api/v1)"]
     end
 
     PG[("🐘 PostgreSQL + PostGIS<br/>(opcional, vía DATABASE_URL)")]
@@ -47,7 +46,7 @@ flowchart LR
         MAPA["/mapa<br/>Leaflet + choropleth + timelapse"]
         DASH["/dashboard<br/>recharts + predicción"]
         EDU["/aprende<br/>PRAES: quiz + juego"]
-        DAT["/datos<br/>descargas + diccionario"]
+        DAT["/datos<br/>consulta + diccionario"]
     end
 
     USUARIO(("👥 Ciudadanía,<br/>colegios, técnicos"))
@@ -56,9 +55,9 @@ flowchart LR
     PROC -->|"carga al startup (lifespan)"| REPO
     PROC -->|"etl/load_postgis.py"| PG
     PG --> REPG
-    REPO --> ANA & DWN
-    REPG --> ANA & DWN
-    ANA & DWN --> RUT
+    REPO --> ANA
+    REPG --> ANA
+    ANA --> RUT
     RUT -->|"JSON / archivos (HTTP)"| LIB
     LIB --> STORE --> MAPA & DASH & EDU & DAT
     MAPA & DASH & EDU & DAT --> USUARIO
@@ -112,9 +111,8 @@ Al arrancar (evento *lifespan*), `repository.py` carga en memoria:
   de modo que `/serie?municipio=Apartadó` y `?municipio=apartado` son equivalentes.
 
 Sobre ese repositorio, `analytics.py` calcula KPIs, breaks de quantiles para
-el choropleth, ranking y la predicción por regresión lineal; `downloads.py`
-genera CSV (con BOM y cabecera de metadatos), XLSX (hoja `datos` + hoja
-`metadatos`) y el ZIP del paquete completo. Los routers exponen todo bajo
+el choropleth, ranking y la predicción por regresión lineal. La plataforma no ofrece
+descarga de datos: se consultan en línea. Los routers exponen todo bajo
 `/api/v1` con validación Pydantic y CORS configurable.
 
 Si existe `DATABASE_URL`, `config.crear_repositorio()` intenta

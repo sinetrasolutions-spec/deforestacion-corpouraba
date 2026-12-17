@@ -17,7 +17,6 @@ sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 from app.main import app  # noqa: E402
 
 PREFIJO = "/api/v1"
-BOM_UTF8 = b"\xef\xbb\xbf"
 PERIODOS_ESTIMADOS = {"2010-2012", "2015-2016", "2018-2019", "2023-2024"}
 
 
@@ -270,46 +269,13 @@ def test_prediccion_municipal(cliente):
 
 
 # ---------------------------------------------------------------- descargas
-def test_descarga_csv_con_bom_y_metadatos(cliente):
-    respuesta = cliente.get(f"{PREFIJO}/descargas/serie.csv", params={"municipio": "Turbo"})
-    assert respuesta.status_code == 200
-    assert respuesta.headers["content-type"].startswith("text/csv")
-    contenido = respuesta.content
-    assert contenido.startswith(BOM_UTF8)
-    texto = contenido.decode("utf-8-sig")
-    assert texto.startswith("# ")
-    assert "codigo_dane" in texto
-    assert "Turbo" in texto
-
-
-def test_descarga_xlsx(cliente):
-    respuesta = cliente.get(f"{PREFIJO}/descargas/serie.xlsx")
-    assert respuesta.status_code == 200
-    assert respuesta.content[:2] == b"PK"  # firma ZIP de los .xlsx
-    assert len(respuesta.content) > 1000
-    assert "spreadsheetml" in respuesta.headers["content-type"]
-
-
-def test_descarga_municipios_geojson(cliente):
-    respuesta = cliente.get(f"{PREFIJO}/descargas/municipios.geojson")
-    assert respuesta.status_code == 200
-    assert b"FeatureCollection" in respuesta.content
-
-
-def test_descarga_hotspots(cliente):
-    respuesta = cliente.get(f"{PREFIJO}/descargas/hotspots/2022-2023.geojson")
-    assert respuesta.status_code == 200
-    assert b"FeatureCollection" in respuesta.content
-    faltante = cliente.get(f"{PREFIJO}/descargas/hotspots/2000-2002.geojson")
-    assert faltante.status_code == 404
-    assert "disponibles" in faltante.json()
-
-
-def test_descarga_paquete_zip(cliente):
-    respuesta = cliente.get(f"{PREFIJO}/descargas/paquete.zip")
-    assert respuesta.status_code == 200
-    assert respuesta.content[:2] == b"PK"
-    assert len(respuesta.content) > 10_000
+@pytest.mark.parametrize(
+    "recurso",
+    ["serie.csv", "serie.xlsx", "municipios.geojson", "hotspots/2022-2023.geojson", "paquete.zip"],
+)
+def test_descargas_deshabilitadas(cliente, recurso):
+    """Los datos se consultan en la plataforma, pero no se descargan."""
+    assert cliente.get(f"{PREFIJO}/descargas/{recurso}").status_code == 404
 
 
 # ------------------------------------------------------------- analisis

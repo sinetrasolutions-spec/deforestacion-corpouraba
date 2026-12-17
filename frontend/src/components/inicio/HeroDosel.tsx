@@ -7,10 +7,11 @@
  * El scroll es nativo (sin pin): bajar por la página es inmediato.
  * Texto y CTA íntegros. Respeta prefers-reduced-motion y se adapta a móvil.
  */
-import { useEffect, useRef, useState } from 'react';
+import { Fragment, useEffect, useRef, useState } from 'react';
 import dynamic from 'next/dynamic';
 import Link from 'next/link';
 import { CalendarRange, MapPin, TreePine } from 'lucide-react';
+import { AUTORES, BASE_DE_DATOS, NOTA_ESTIMADOS, VERSION } from '@/lib/creditos';
 
 const EscenaDosel = dynamic(() => import('./EscenaDosel'), { ssr: false });
 
@@ -186,7 +187,7 @@ export default function HeroDosel() {
       )}
 
       {/* Contenido (texto y CTA intactos) */}
-      <div ref={contenidoRef} className="relative z-10 mx-auto w-full max-w-6xl px-4 py-24 sm:px-6">
+      <div ref={contenidoRef} className="relative z-10 mx-auto w-full max-w-6xl px-4 pb-32 pt-16 sm:px-6 sm:pb-28">
         <p className="text-xs font-semibold uppercase tracking-[0.25em] text-bosque-300">
           CORPOURABA · Monitoreo de bosques 2000–2024
         </p>
@@ -206,7 +207,7 @@ export default function HeroDosel() {
         <p className="mt-6 max-w-2xl text-base leading-relaxed text-bosque-100/90 sm:text-lg">
           Veinticuatro años de datos sobre la pérdida de bosque en los 19 municipios de la
           jurisdicción CORPOURABA, en Urabá y el Occidente antioqueño. Explora el mapa, analiza las
-          cifras, aprende con tu colegio y descarga todo en abierto.
+          cifras y aprende con tu colegio.
         </p>
 
         <div className="mt-9 flex flex-wrap items-center gap-4">
@@ -254,6 +255,32 @@ export default function HeroDosel() {
             millones de hectáreas de jurisdicción
           </li>
         </ul>
+
+        {/* Créditos y nota sobre los periodos estimados */}
+        <div className="mt-8 max-w-3xl border-t border-white/15 pt-5">
+          <dl className="flex flex-wrap gap-x-10 gap-y-4 text-sm">
+            <div>
+              <dt className="text-xs text-bosque-300">Base de datos</dt>
+              <dd className="mt-1 font-semibold text-white">{BASE_DE_DATOS}</dd>
+            </div>
+            <div>
+              <dt className="text-xs text-bosque-300">Procesamiento y desarrollo</dt>
+              <dd className="mt-1 font-semibold text-white">
+                {AUTORES.map((autor, i) => (
+                  <Fragment key={autor}>
+                    {i > 0 && ' y '}
+                    <span className="whitespace-nowrap">{autor}</span>
+                  </Fragment>
+                ))}
+              </dd>
+            </div>
+            <div>
+              <dt className="text-xs text-bosque-300">Versión</dt>
+              <dd className="mt-1 font-semibold text-white">{VERSION}</dd>
+            </div>
+          </dl>
+          <p className="mt-4 text-pretty text-xs leading-relaxed text-bosque-100/80">{NOTA_ESTIMADOS}</p>
+        </div>
       </div>
 
       {/* Contador de bosque perdido (protagonista de la deforestación al scroll) */}

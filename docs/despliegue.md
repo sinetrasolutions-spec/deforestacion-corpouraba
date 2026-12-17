@@ -340,7 +340,7 @@ services:
 - [ ] La landing carga y los KPIs animados muestran cifras reales.
 - [ ] `/mapa` pinta el choropleth y el timelapse recorre los 18 periodos;
       las teselas CARTO cargan con la atribución `© OpenStreetMap · © CARTO`.
-- [ ] `/datos` descarga `serie.csv` (abre con tildes correctas en Excel — BOM),
-      `serie.xlsx` y `paquete.zip`.
+- [ ] `/datos` permite consultar la serie en línea y no ofrece descargas;
+      `GET /api/v1/descargas/serie.csv` responde 404.
 - [ ] Los periodos estimados aparecen con su distintivo visual en mapa y dashboard.
 - [ ] HTTPS activo y compresión gzip verificada sobre `/api/v1/municipios`.

@@ -257,14 +257,3 @@ export async function getPrediccion(municipio?: string, horizonte?: number): Pro
 export async function getMetadata(): Promise<Record<string, unknown>> {
   return pedir<Record<string, unknown>>('/metadata');
 }
-
-/**
- * Construye la URL de un recurso de descarga, p. ej.:
- * `urlDescarga('serie.csv', { subregion: 'Caribe' })`
- * → `http://localhost:8000/api/v1/descargas/serie.csv?subregion=Caribe`
- */
-export function urlDescarga(ruta: string, params?: Record<string, string>): string {
-  const limpia = ruta.replace(/^\/+/, '');
-  const qs = params ? new URLSearchParams(params).toString() : '';
-  return `${BASE}/descargas/${limpia}${qs ? `?${qs}` : ''}`;
-}

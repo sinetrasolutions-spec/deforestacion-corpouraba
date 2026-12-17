@@ -24,7 +24,6 @@ import {
   getParches,
   getParchesResumen,
   getPeriodos,
-  urlDescarga,
   type ParchesMeta,
   type ResumenPeriodo,
 } from '@/lib/api';
@@ -616,21 +615,6 @@ export default function LienzoParches() {
             </>
           )}
 
-          <a
-            href={
-              vista === 'periodo'
-                ? urlDescarga(`hotspots/${periodoSel}.geojson`)
-                : `${''}`
-            }
-            className={clsx(
-              'mt-3 block rounded-full px-3 py-1.5 text-center text-xs font-medium',
-              vista === 'periodo'
-                ? 'border border-[color:var(--borde)] hover:border-bosque-300'
-                : 'hidden',
-            )}
-          >
-            Descargar GeoJSON del periodo
-          </a>
           <p className="mt-3 text-[10px] leading-snug text-[color:var(--tinta-suave)]">
             Aquí se dibujan los polígonos de deforestación de los 12 periodos que tienen
             geometría, incluidos los focos de menos de 1 ha: ≈29.918 ha, cerca del 64 %

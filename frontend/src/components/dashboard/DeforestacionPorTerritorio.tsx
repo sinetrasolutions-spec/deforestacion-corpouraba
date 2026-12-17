@@ -4,14 +4,13 @@
  * Sección del dashboard: deforestación por unidad territorial. Permite elegir
  * un tipo (áreas protegidas, POMCAS, resguardos indígenas, consejos
  * comunitarios, cuencas) y ver el ranking de cuánta deforestación mapeada
- * ocurre en cada unidad, con barra, área y % del territorio, y descarga CSV.
+ * ocurre en cada unidad, con barra, área y % del territorio.
  */
 import { useEffect, useMemo, useRef, useState } from 'react';
 import { motion, useReducedMotion } from 'framer-motion';
 import { getTerritorios, getTerritoriosCatalogo, type UnidadTerritorio } from '@/lib/api';
 import { fmtHa, fmtNum, fmtPct } from '@/lib/format';
 import SectionHeading from '@/components/ui/SectionHeading';
-import BotonExportar from '@/components/ui/BotonExportar';
 import Loader from '@/components/ui/Loader';
 
 const ORDEN_PREFERIDO = ['areas_protegidas', 'pomcas', 'resguardos', 'consejos'];
@@ -75,26 +74,6 @@ export default function DeforestacionPorTerritorio() {
     () => (datos ? Math.max(...datos.unidades.map((u) => u.deforestacion_ha), 1) : 1),
     [datos],
   );
-
-  function csv(): string {
-    if (!datos) return '';
-    const cab = 'unidad,detalle,deforestacion_ha,n_periodos,area_ha,pct_del_territorio\n';
-    return (
-      cab +
-      datos.unidades
-        .map((u) =>
-          [
-            `"${u.nombre}"`,
-            `"${u.detalle ?? ''}"`,
-            u.deforestacion_ha,
-            u.n_periodos ?? '',
-            u.area_ha ?? '',
-            u.pct_del_territorio ?? '',
-          ].join(','),
-        )
-        .join('\n')
-    );
-  }
 
   if (error && !datos) return null; // sin datos de territorios: se oculta la sección
 
@@ -168,10 +147,6 @@ export default function DeforestacionPorTerritorio() {
                   {datos.n_unidades} unidades · {fmtHa(datos.deforestacion_total_ha)} deforestadas (mapeado)
                 </p>
               </div>
-              <BotonExportar
-                nombreArchivo={`deforestacion_${tipoSel}${periodoSel ? `_${periodoSel}` : '_acumulado'}`}
-                obtenerCsv={csv}
-              />
             </div>
 
             <div ref={refTabla} className="space-y-1.5">

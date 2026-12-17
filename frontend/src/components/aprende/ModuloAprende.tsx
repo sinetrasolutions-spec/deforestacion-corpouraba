@@ -159,7 +159,7 @@ export default function ModuloAprende() {
           <div>
             <p className="font-semibold">Guía docente y datos para el aula</p>
             <p className="text-sm text-[color:var(--tinta-suave)]">
-              Descarga las series y capas para trabajar el PRAES con datos reales del territorio.
+              Consulta las series y la metodología para trabajar el PRAES con datos reales del territorio.
             </p>
           </div>
         </div>

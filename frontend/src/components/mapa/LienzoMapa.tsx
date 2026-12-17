@@ -37,7 +37,6 @@ import {
   getPeriodos,
   getRanking,
   getSerie,
-  urlDescarga,
 } from '@/lib/api';
 import type { Choropleth, ItemRanking, Periodo } from '@/lib/types';
 import { COLOR_SIN_DATOS, colorPara, RAMPA_DEFORESTACION } from '@/lib/colores';
@@ -754,12 +753,6 @@ function PanelMunicipio({
                 className="rounded-full bg-bosque-600 px-4 py-2 text-center text-sm font-medium text-white transition-colors hover:bg-bosque-700"
               >
                 Ver en el dashboard
-              </a>
-              <a
-                href={urlDescarga('serie.csv', { municipio: codigo })}
-                className="rounded-full border border-[color:var(--borde)] px-4 py-2 text-center text-sm font-medium transition-colors hover:border-bosque-300"
-              >
-                Descargar CSV del municipio
               </a>
             </div>
             {!incluirEstimados && serie.some((s) => s.estimado) && (

@@ -71,9 +71,9 @@ const MODULOS = [
   },
   {
     href: '/datos',
-    titulo: 'Centro de descargas',
+    titulo: 'Centro de datos',
     descripcion:
-      'CSV, XLSX y GeoJSON con generador de extractos, diccionario de datos y metodología completa de fuentes y calibraciones.',
+      'Consulta en línea de la serie municipal, diccionario de datos y metodología completa de fuentes y calibraciones.',
     Icono: Database,
     acento: 'bg-tierra-100 text-tierra-700 dark:bg-tierra-700/30 dark:text-tierra-300',
   },
@@ -243,7 +243,7 @@ export default function PaginaInicio() {
             id="titulo-modulos"
             etiqueta="Seis maneras de explorar"
             titulo="Un observatorio, seis módulos"
-            subtitulo="Del vistazo territorial al análisis fino, pasando por el visor de polígonos, el aula y la descarga abierta."
+            subtitulo="Del vistazo territorial al análisis fino, pasando por el visor de polígonos, el aula y la consulta de los datos."
           />
 
           <div className="mt-10 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
@@ -334,11 +334,11 @@ export default function PaginaInicio() {
         <div className="mx-auto flex max-w-7xl flex-col items-start justify-between gap-6 px-4 py-14 sm:px-6 md:flex-row md:items-center">
           <div>
             <h2 className="font-display text-2xl font-semibold tracking-tight sm:text-3xl">
-              Datos abiertos para decisiones informadas
+              Datos para decisiones informadas
             </h2>
             <p className="mt-2 max-w-xl text-sm leading-relaxed text-[color:var(--tinta-suave)]">
-              Toda la serie municipal, los límites, los hotspots y las capas de contexto están
-              disponibles en CSV, XLSX y GeoJSON, con su diccionario de datos.
+              Consulta en línea la serie municipal por municipio, periodo y clase, con su
+              diccionario de datos y la metodología de cada fuente.
             </p>
           </div>
           <Link
@@ -346,7 +346,7 @@ export default function PaginaInicio() {
             className="inline-flex items-center gap-2 rounded-full bg-bosque-600 px-6 py-3 text-sm font-semibold text-white transition-colors hover:bg-bosque-700"
           >
             <Database className="h-4 w-4" aria-hidden="true" />
-            Ir al centro de descargas
+            Ir al centro de datos
           </Link>
         </div>
       </section>

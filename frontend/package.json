@@ -16,7 +16,6 @@
     "framer-motion": "^11.11.9",
     "gsap": "^3.12.5",
     "html-to-image": "~1.11.11",
-    "jszip": "^3.10.1",
     "leaflet": "1.9.4",
     "lenis": "^1.1.14",
     "lucide-react": "^0.454.0",
@@ -26,7 +25,6 @@
     "react-leaflet": "4.2.1",
     "recharts": "2.12.7",
     "three": "^0.169.0",
-    "xlsx": "^0.18.5",
     "zustand": "~4.5.5"
   },
   "devDependencies": {

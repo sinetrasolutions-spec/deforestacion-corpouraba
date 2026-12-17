@@ -2,12 +2,12 @@ import type { Metadata } from 'next';
 import CentroDatos from '@/components/datos/CentroDatos';
 
 export const metadata: Metadata = {
-  title: 'Datos y descargas · Observatorio de Deforestación de Urabá',
+  title: 'Datos y metodología · Observatorio de Deforestación de Urabá',
   description:
-    'Descargue la serie municipal, capas GeoJSON, hotspots y productos de análisis de la deforestación CORPOURABA 2000–2024. Diccionario y metodología incluidos.',
+    'Consulte en línea la serie municipal de deforestación CORPOURABA 2000–2024, con su diccionario de datos y metodología.',
 };
 
-/** Centro de descargas y metodología (SPEC §8.5). */
+/** Centro de datos y metodología (SPEC §8.5). */
 export default function PaginaDatos() {
   return <CentroDatos />;
 }

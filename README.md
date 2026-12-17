@@ -1,6 +1,6 @@
 # Observatorio de Deforestación CORPOURABA (2000–2024)
 
-Plataforma web institucional para **explorar, analizar, aprender y descargar**
+Plataforma web institucional para **explorar, analizar y aprender sobre**
 los datos de deforestación de los **19 municipios** de la jurisdicción de
 CORPOURABA (Urabá y Occidente antioqueño) entre **2000 y 2024**.
 
@@ -13,7 +13,7 @@ expone en cuatro módulos:
 | 🗺️ **Mapa interactivo** | `/mapa` | Choropleth municipal por periodo, slider temporal con timelapse, hotspots de deforestación, capas de contexto (áreas protegidas, resguardos, consejos comunitarios, cuencas, subregiones) |
 | 📊 **Dashboard analítico** | `/dashboard` | KPIs, serie temporal, ranking municipal, comparador, heatmap municipio×periodo y predicción con banda de incertidumbre |
 | 🌱 **Módulo educativo PRAES** | `/aprende` | Contenido por nivel escolar (Explorador/Guardián/Científico), quiz, juego «Salva el Bosque», historias locales y glosario |
-| 📥 **Centro de descargas** | `/datos` | CSV/XLSX/GeoJSON/ZIP, generador de extractos filtrados, diccionario de datos y metodología |
+| 🗂️ **Centro de datos** | `/datos` | Consulta en línea de la serie con filtros, diccionario de datos, metodología y cita sugerida (sin descarga de datos) |
 
 Cifras de referencia de la serie: deforestación regional acumulada 2000–2024
 ≈ **46.041 ha**; pico medido 2015-2016 ≈ 4.970 ha (calibrado) y 2016-2017

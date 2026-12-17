@@ -3,13 +3,14 @@
  */
 import Image from 'next/image';
 import Link from 'next/link';
+import { ANO_PUBLICACION, AUTORES, BASE_DE_DATOS, VERSION } from '@/lib/creditos';
 
 const MODULOS = [
   { href: '/dashboard', etiqueta: 'Dashboard analítico' },
   { href: '/mapa', etiqueta: 'Mapa interactivo' },
   { href: '/parches', etiqueta: 'Visor de deforestación' },
   { href: '/aprende', etiqueta: 'Aprende (PRAES)' },
-  { href: '/datos', etiqueta: 'Centro de descargas' },
+  { href: '/datos', etiqueta: 'Centro de datos' },
 ];
 
 const RECURSOS = [
@@ -19,8 +20,6 @@ const RECURSOS = [
 ];
 
 export default function Footer() {
-  const ano = new Date().getFullYear();
-
   return (
     <footer className="border-t border-[color:var(--borde)] bg-bosque-950 text-bosque-100">
       <div className="mx-auto max-w-7xl px-4 py-12 sm:px-6">
@@ -82,15 +81,11 @@ export default function Footer() {
 
         <div className="mt-10 border-t border-bosque-800 pt-6 text-xs text-bosque-300">
           <p>
-            © {ano} CORPOURABA · Observatorio de Deforestación. Datos abiertos con fines
+            © {ANO_PUBLICACION} CORPOURABA · Observatorio de Deforestación. Información con fines
             de gestión ambiental y educación.
           </p>
-          <p className="mt-2">
-            Nota de honestidad: los periodos 2010-2012, 2018-2019 y 2023-2024
-            contienen valores estimados o calibrados y se señalan siempre con un distintivo visual.
-          </p>
           <p className="mt-2 text-[11px] text-bosque-300/70">
-            Esta plataforma fue creada por Alberto Vivas y Carlos Zuluaga.
+            Base de datos: {BASE_DE_DATOS}. Procesamiento y desarrollo: {AUTORES.join(' y ')}. Versión {VERSION}.
           </p>
         </div>
       </div>

@@ -238,7 +238,7 @@ export default function PanelDashboard() {
       <SectionHeading
         etiqueta="Dashboard analítico"
         titulo="Deforestación en cifras"
-        subtitulo="Explore los 19 municipios y 18 periodos de monitoreo. Todos los gráficos responden a los filtros y pueden exportarse."
+        subtitulo="Explore los 19 municipios y 18 periodos de monitoreo. Todos los gráficos responden a los filtros y pueden guardarse como imagen."
       />
 
       {/* ── Barra de filtros sticky ─────────────────────────────────────── */}
@@ -352,10 +352,6 @@ export default function PanelDashboard() {
         subtitulo="Hectáreas por año. Las áreas sombreadas marcan periodos estimados."
         refExport={refSerie}
         nombre="serie_temporal"
-        csv={() =>
-          'periodo,ha_anuales,estimado\n' +
-          serieTemporal.map((s) => `${s.periodo},${s.hay.toFixed(1)},${s.estimado}`).join('\n')
-        }
       >
         <ResponsiveContainer width="100%" height={300}>
           <ComposedChart data={serieTemporal} margin={{ top: 10, right: 12, left: 0, bottom: 0 }}>
@@ -421,7 +417,6 @@ export default function PanelDashboard() {
           subtitulo="Top 10 por deforestación acumulada. Clic en una barra para filtrar."
           refExport={refRanking}
           nombre="ranking"
-          csv={() => 'municipio,ha\n' + ranking.map((r) => `${r.municipio},${r.ha.toFixed(1)}`).join('\n')}
         >
           <ResponsiveContainer width="100%" height={320}>
             <BarChart data={ranking} layout="vertical" margin={{ left: 8, right: 16 }}>
@@ -620,14 +615,12 @@ function TarjetaGrafico({
   children,
   refExport,
   nombre,
-  csv,
 }: {
   titulo: string;
   subtitulo?: string;
   children: React.ReactNode;
   refExport: React.RefObject<HTMLDivElement>;
   nombre: string;
-  csv?: () => string;
 }) {
   return (
     <div className="mt-6 rounded-2xl border border-[color:var(--borde)] bg-[color:var(--superficie)] p-5 shadow-sm">
@@ -636,7 +629,7 @@ function TarjetaGrafico({
           <h3 className="font-display text-lg font-semibold">{titulo}</h3>
           {subtitulo && <p className="text-sm text-[color:var(--tinta-suave)]">{subtitulo}</p>}
         </div>
-        <BotonExportar objetivoRef={refExport} nombreArchivo={nombre} obtenerCsv={csv} />
+        <BotonExportar objetivoRef={refExport} nombreArchivo={nombre} />
       </div>
       <div ref={refExport}>{children}</div>
     </div>

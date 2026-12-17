@@ -27,9 +27,9 @@ export const metadata: Metadata = {
     template: '%s · Observatorio de Deforestación de Urabá',
   },
   description:
-    'Plataforma para explorar, analizar, aprender y descargar los datos de deforestación ' +
+    'Plataforma para explorar, analizar y aprender sobre los datos de deforestación ' +
     'de los 19 municipios de la jurisdicción CORPOURABA (Urabá y Occidente antioqueño), 2000–2024.',
-  keywords: ['deforestación', 'Urabá', 'CORPOURABA', 'bosque', 'Antioquia', 'datos abiertos'],
+  keywords: ['deforestación', 'Urabá', 'CORPOURABA', 'bosque', 'Antioquia'],
 };
 
 /*
